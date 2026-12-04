@@ -54,7 +54,7 @@ public class Combat : MonoBehaviour
     {
         pressedAttack = m_throw.WasPressedThisFrame();
         canAim = m_aim.WasPressedThisFrame();
-        HandleCameraLockOn(ref cinemachineCamera, ref composer, zTargetOffset, Keyboard.current.rKey.wasPressedThisFrame, timeApe.transform, target);
+        HandleCameraLockOn(ref cinemachineCamera, ref composer, zTargetOffset, Keyboard.current.rKey.IsPressed(), timeApe.transform, target);
         InstantiateWeapon(ref spear, spearSpawn.transform.position, Quaternion.identity, pressedAttack);
         HandleAttackTimer(attackTime);
     }

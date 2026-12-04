@@ -8,6 +8,12 @@ TagManager:
   - Checkpoint
   - Enemy
   - NPC
+  - collectable
+  - threadspool
+  - banana
+  - outfit
+  - currency
+  - scroll
   layers:
   - Default
   - TransparentFX

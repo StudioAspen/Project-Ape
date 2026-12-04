@@ -126,6 +126,7 @@ public class PlayerController : MonoBehaviour
 
     private int spinDirection = 0;
 
+    public bool isGrounded { get; private set; }
 
     private PlayerInput inputActions;
 
@@ -146,6 +147,7 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>(); //Start taking information from controller input
         inputActions = new PlayerInput();
+        isGrounded = IsGroundedSphere();
         //cam = FindAnyObjectByType<Camera>();
 
         /*

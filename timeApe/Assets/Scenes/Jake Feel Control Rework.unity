@@ -796105,6 +796105,9 @@ MonoBehaviour:
   wallJumpVertical: 15
   wallFrictionAmount: -0.95
   wallFrictionTime: 0.2
+  wallFrictionStrength: 0.95
+  wallFricitionFallSpeed: -3
+  wallSlideSpeed: -2
   modelTransform: {fileID: 1404654962}
   acceleration: 100
   blockedTimer: 1

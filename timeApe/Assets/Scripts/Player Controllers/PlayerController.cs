@@ -51,6 +51,7 @@ public class PlayerController : MonoBehaviour
     public Vector2 previousStick = Vector2.zero;
     public Vector3 velocity;
     public CharacterController controller;
+    private Combat combat;
 
     [Header("Skid")]
     public float skidTolerance = -0.7f;
@@ -126,6 +127,7 @@ public class PlayerController : MonoBehaviour
 
     private int spinDirection = 0;
 
+    public bool isGrounded { get; private set; }
 
     private PlayerInput inputActions;
 
@@ -146,6 +148,8 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>(); //Start taking information from controller input
         inputActions = new PlayerInput();
+        isGrounded = IsGroundedSphere();
+        combat = GetComponent<Combat>();
         //cam = FindAnyObjectByType<Camera>();
 
         /*
@@ -530,13 +534,19 @@ public class PlayerController : MonoBehaviour
     void RotateModel() //RESPONSIBLE OF ROTATING THE MODEL ACCORDING TO THE DIRECTION THE PLAYER IS MOVING
     {
 
-        if (moveDirection.magnitude > 0.1f && !isBackflipping) //Moves only when joystick is tilted OR blocks when the player is doing a backflip
+        if (moveDirection.magnitude > 0.1f && !isBackflipping && !combat.isAiming) //Moves only when joystick is tilted OR blocks when the player is doing a backflip
         {
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
 
             modelTransform.rotation = Quaternion.Slerp(modelTransform.rotation, targetRotation, modelRotateSpeed * Time.deltaTime);
         }
-        
+
+        else if (combat.isAiming)
+        {
+            Vector3 direction = (combat.target.transform.position - this.transform.position).normalized;
+            modelTransform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            Debug.Log(direction);
+        }
     }
 
 
@@ -638,6 +648,7 @@ public class PlayerController : MonoBehaviour
             Airlock = true;
         }
     }
+
     #endregion
 
     #region Ground Check Functions

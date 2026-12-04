@@ -153,3 +153,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4c98bc5f0d88c47802c40e6dfb7aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpearScript
+  placeHolders: []
+  combatPlaceholder: {fileID: 131212138712825915, guid: 82e5931dcd04c9646b8f3b0346936f09, type: 3}
+  TempSpear: {fileID: 0}
+  attackPoint: {fileID: 0}
+  cam: {fileID: 0}
+  throwForce: 3
+  throwUpwardForce: 0

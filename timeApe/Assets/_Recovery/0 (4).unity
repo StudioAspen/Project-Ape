@@ -192225,30 +192225,6 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
---- !u!1 &95831524 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1936230099883026936, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
-  m_PrefabInstance: {fileID: 883636331}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &95831526
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 95831524}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
-  nonRigidbodyVelocity: 0
-  attenuationObject: {fileID: 0}
---- !u!4 &95831527 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 259591734524277414, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
-  m_PrefabInstance: {fileID: 883636331}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &95998573
 GameObject:
   m_ObjectHideFlags: 0
@@ -1030840,9 +1030816,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1351762856464510269, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1879827484}
-    - targetCorrespondingSourceObject: {fileID: 1936230099883026936, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 95831526}
   m_SourcePrefab: {fileID: 100100000, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
 --- !u!1 &883679088
 GameObject:
@@ -1629495,6 +1629468,9 @@ MonoBehaviour:
   spinStateLength: 4
   rollDash: 25
   rollDuration: 0.2
+  dodgeVelocity: 10
+  dodgeInvicbilityFrame: 0.1
+  dodgeDuration: 0.1
 --- !u!143 &1443140967
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1648901,7 +1648877,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 020b750c75008ff44bcabb84dd6c62a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackflipTestController
-  cameraTransform: {fileID: 95831527}
+  cameraTransform: {fileID: 0}
   coyoteTimer: 0.2
   gravity: -90
   jumpHeight: 10
@@ -1648936,6 +1648912,9 @@ MonoBehaviour:
   spinStateLength: 4
   rollDash: 25
   rollDuration: 0.2
+  dodgeVelocity: 10
+  dodgeInvicbilityFrame: 0.1
+  dodgeDuration: 0.1
 --- !u!43 &1493670856
 Mesh:
   m_ObjectHideFlags: 0
@@ -2089555,6 +2089534,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebugManager
   spinDebugText: {fileID: 883039597}
   skiddingDebugText: {fileID: 292892622}
+  player: {fileID: 0}
 --- !u!4 &1895590470
 Transform:
   m_ObjectHideFlags: 0

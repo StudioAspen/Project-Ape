@@ -796136,6 +796136,7 @@ MonoBehaviour:
   isSpinning: 0
   rollDash: 25
   rollDuration: 0.2
+  cameraPivot: {fileID: 1780286440}
 --- !u!143 &712018703 stripped
 CharacterController:
   m_CorrespondingSourceObject: {fileID: 8317562083420877820, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}

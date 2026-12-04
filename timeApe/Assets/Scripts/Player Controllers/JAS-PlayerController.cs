@@ -72,10 +72,12 @@ public class JASPlayerController : MonoBehaviour
     public float spinStateTimer;
     public float spinCooldownTimer;
     public bool isSpinning;
-
+  
     [Header("Roll")]
     public float rollDash = 25f;
     public float rollDuration = 0.2f;
+
+    public Transform cameraPivot;
 
     /*
     [Header("Audio Stuff")]
@@ -575,6 +577,12 @@ public class JASPlayerController : MonoBehaviour
         velocity.x = launchDirection.x * backflipSpeed;
         velocity.y = Mathf.Sqrt(backflipHeight * -2f * gravity);
         velocity.z = launchDirection.z * backflipSpeed;
+
+        modelTransform.Rotate(0, 180, 0);
+        /* var originalRotation = transform.rotation;
+
+        transform.Rotate(0, 180, 0);
+        cameraPivot.transform.rotation = originalRotation; */
     }
 
     void StartMoveanBlock() //RESPONSIBLE OF BLOCKING USER MOVEMENT WHEN PERFORMING CERTAIN TYPES OF JUMPS
@@ -590,9 +598,14 @@ public class JASPlayerController : MonoBehaviour
             if (isBackflipping) //reset values after Backflip
             {
                 isBackflipping = false;
+                launchDirection = Vector3.zero;
                 velocity.x = 0f;
                 velocity.z = 0f;
-                launchDirection = Vector3.zero;
+
+                isSkidding = false;
+                skidTimer = 0f;
+                speed = 0f;
+                lastMoveDirection = moveDirection;
             }
             if (isWallJumping) //reset values after Walljump
             {

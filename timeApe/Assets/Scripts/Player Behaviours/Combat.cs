@@ -4,24 +4,30 @@ using UnityEngine.InputSystem;
 
 public class Combat : MonoBehaviour
 {
-    private PlayerController timeApe;
-
     [Header("References")]
+    [SerializeField] private GameObject spearSpawn;
+    [SerializeField] private GameObject spear;
+    private PlayerController timeApe;
     private CinemachineCamera cinemachineCamera;
     private CinemachineRotationComposer composer;
     private Camera cam;
-    public GameObject spearPosition;
-    public GameObject spear;
 
+    [Header("Rotation Properties")]
+    [SerializeField] private float zTargetOffset = -1f;
+    [SerializeField] private float lockOnRange = 20f;
+    public bool isAiming { get; private set; }
+    private bool pressedAttack;
+    private bool canAim;
+
+    [Header("Combat Cooldown")]
+    [SerializeField] private float attackTime = 1.5f;
+    [SerializeField] private bool isTimeout = true;
     private float timer = 0f;
-    private float attackTime = 1.5f;
-    private bool isTimeout = true;
 
+    [Header("Enemy Collection")]
     public Transform target;
 
-    public float lockOnRange = 20f;
-
-    // input actions
+    [Header("Input Collection")]
     private InputAction m_throw;
     private InputAction m_aim;
 
@@ -46,38 +52,32 @@ public class Combat : MonoBehaviour
 
     void Update()
     {
-        HandleCameraLockOn();
-        HandleAttack();
-        HandleAttackTimer();
-        DrawCamera();
+        pressedAttack = m_throw.WasPressedThisFrame();
+        canAim = m_aim.WasPressedThisFrame();
+        HandleCameraLockOn(ref cinemachineCamera, ref composer, zTargetOffset, Keyboard.current.rKey.wasPressedThisFrame, timeApe.transform, target);
+        InstantiateWeapon(ref spear, spearSpawn.transform.position, Quaternion.identity, pressedAttack);
+        HandleAttackTimer(attackTime);
     }
 
-    void HandleAttack()
+    void InstantiateWeapon(ref GameObject weapon, Vector3 startPoint, Quaternion startRotation, bool attackCondition)
     {
-        bool pressedAttack = m_throw.WasPressedThisFrame();
-        Vector3 spearSpawnPoint = spearPosition.transform.position;
+        Vector3 weaponSpawnPoint = spearSpawn.transform.position;
         Quaternion rotation = cam.transform.rotation;
 
-        if (pressedAttack && isTimeout)
+        if (attackCondition && isTimeout)
         {
-            GameObject spearClone = Instantiate(spear, spearSpawnPoint, rotation);
+            Instantiate(weapon, weaponSpawnPoint, rotation);
             isTimeout = false;
         }
     }
 
-    //discrepancy in rotation with spear
-    void DrawCamera()
-    {
-        Debug.DrawLine(cam.transform.position, (cam.transform.position + cam.transform.forward * 10f), Color.blue);
-    }
-
-    void HandleAttackTimer()
+    void HandleAttackTimer(float time)
     {
         if (!isTimeout)
         {
             timer += Time.deltaTime;
 
-            if (timer > attackTime)
+            if (timer > time)
             {
                 isTimeout = true;
                 timer = 0f;
@@ -106,7 +106,7 @@ public class Combat : MonoBehaviour
         if (nearestEnemy != null && shortestDistance <= lockOnRange)
         {
             target = nearestEnemy.transform;
-            Debug.Log("found");
+            Debug.Log(target.position);
         }
         else
         {
@@ -114,23 +114,24 @@ public class Combat : MonoBehaviour
         }
     }
 
-    void HandleCameraLockOn()
+    void HandleCameraLockOn(ref CinemachineCamera camera, ref CinemachineRotationComposer cameraRotation, float zOffset, bool conditionMet, Transform playerPos, Transform targetPos)
     {
-        float distance = Vector3.Distance(timeApe.transform.position, target.transform.position);
-        bool canAim = m_aim.IsPressed() && distance < 10f;
+        float distance = Vector3.Distance(playerPos.position, targetPos.position);
 
-        if (canAim) 
+        if (conditionMet && distance < 10f) 
         {
-            Debug.Log("aiming");
-            cinemachineCamera.LookAt = target;
-            composer.TargetOffset.z = -0.5f;
-            cinemachineCamera.Follow = timeApe.transform;
+            camera.LookAt = targetPos;
+            camera.Follow = playerPos;
+            cameraRotation.TargetOffset.z = zOffset;
+            isAiming = true;
+
         }
         else
         {
-            cinemachineCamera.LookAt = timeApe.transform;
-            cinemachineCamera.Follow = timeApe.transform;
-            composer.TargetOffset.z = 0f;
+            camera.LookAt = timeApe.transform;
+            camera.Follow = timeApe.transform;
+            cameraRotation.TargetOffset.z = 0f;
+            isAiming = false;
         }
     }
 }

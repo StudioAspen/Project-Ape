@@ -1,11 +1,6 @@
-using NUnit.Framework.Internal;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Security.Cryptography;
-using Unity.VisualScripting;
-using UnityEditor.Search;
 using UnityEngine;
 
 public class Spear : MonoBehaviour
@@ -13,12 +8,6 @@ public class Spear : MonoBehaviour
     [Header("Capture Object Collection")]
     [SerializeField] private List<GameObject> placeHolderParents;
     [SerializeField] private GameObject combatPlaceholder;
-
-    private bool canPull = false;
-    private Rigidbody rb;
-    private bool isGrounded;
-    private PlayerController timeApe;
-    private Camera cam;
 
     [Header("Spear Properties")]
     [SerializeField] private float throwForce = 3f;
@@ -28,12 +17,18 @@ public class Spear : MonoBehaviour
     [SerializeField] private float pullTargetOffsetY = 1.5f;
     [SerializeField] private float pullTargetOffsetZ = 1.5f;
 
+    [Header("Misc")]
+    private bool canPull = false;
+    private Rigidbody rb;
+    private bool isGrounded;
+    private PlayerController timeApe;
+    private Camera cam;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         timeApe = FindAnyObjectByType<PlayerController>();
         cam = FindAnyObjectByType<Camera>();
-        isGrounded = timeApe.isGrounded;
     }
 
     void Update()
@@ -41,7 +36,7 @@ public class Spear : MonoBehaviour
         PullObject(timeApe.transform, pullSpeed, pullTargetOffsetY, pullTargetOffsetZ, ref placeHolderParents);
         HandleGravity(isGrounded, ref rb);
         HandleParentInstance(ref placeHolderParents);
-
+        isGrounded = timeApe.isGrounded;
     }
 
     void FixedUpdate()
@@ -68,7 +63,6 @@ public class Spear : MonoBehaviour
             c.transform.GetComponent<Rigidbody>().isKinematic = true;
             this.transform.SetParent(spearParent.transform);
             canPull = true;
-
             return;
         }
         else if (!isTouchingEnemy && !canPull)

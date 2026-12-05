@@ -106,21 +106,21 @@ public class SpearScript : MonoBehaviour
         StartCoroutine(Waiter(10));
         if (isPulling && targetEnemyTransform != null && playerTransform != null)
         {
-            pullTimer += Time.deltaTime;
+            pullTimer += Time.deltaTime; // logic for ease curve for pull
             float t = pullTimer / duration;
             t = Mathf.Clamp01(t);
-            float value = curve.Evaluate(t);
+            float value = curve.Evaluate(t); // logic end
 
-            Vector3 newPosition = Vector3.Lerp(enemyStartPosition, targetDestination, value);
+            Vector3 newPosition = Vector3.Lerp(enemyStartPosition, targetDestination, value); // sets new position variable to the two points
 
                 if (targetEnemyRb != null)
             {
-                targetEnemyRb.MovePosition(newPosition);
-                targetEnemyRb.MoveRotation(enemyStartRotation);
+                targetEnemyRb.MovePosition(newPosition); // moves the actual enemy to the player or "targetDestination"
+                targetEnemyRb.MoveRotation(enemyStartRotation); // attempts to keep the enemy upright, can be buggy sometimes
             }
             else
             {
-                targetEnemyTransform.position = newPosition;
+                targetEnemyTransform.position = newPosition; // in case the MovePosition doesnt read
                 targetEnemyTransform.rotation = enemyStartRotation;
             }
                 if (t >= 1f)
@@ -142,12 +142,9 @@ public class SpearScript : MonoBehaviour
             }
         } else if (targetHit == true)
         {
-            pullTimer += Time.deltaTime;
-            float t = pullTimer / duration;
-            t = Mathf.Clamp01(t);
-            float value = curve.Evaluate(t);
+            
 
-            Vector3 newThreadZipLocation = Vector3.Lerp(playerTransform.position,threadZipDestination,value);
+            Vector3 newThreadZipLocation = Vector3.Lerp(playerTransform.position,threadZipDestination, 5f);
             
             playerTransform.position = newThreadZipLocation;
             targetHit = false;

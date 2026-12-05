@@ -79,6 +79,9 @@ public class JASPlayerController : MonoBehaviour
 
     public Transform cameraPivot;
 
+    public float spinIdleGrace = 0.7f;
+    private float spinIdleTimer = 0;
+
     /*
     [Header("Audio Stuff")]
     public GameObject Player;
@@ -311,7 +314,7 @@ public class JASPlayerController : MonoBehaviour
             midSpeed = 0f;
         }
 
-        if (!isSkidding && speed > 2f && moveDirection.sqrMagnitude > 0.01f && lastMoveDirection.sqrMagnitude > 0.01f) //skidcheck
+        if (!isSkidding && !isSpinning && speed > 2f && moveDirection.sqrMagnitude > 0.01f && lastMoveDirection.sqrMagnitude > 0.01f) //skidcheck
         {
             float dot = Vector3.Dot(lastMoveDirection, moveDirection);
 
@@ -473,7 +476,7 @@ public class JASPlayerController : MonoBehaviour
             }
 
             //variable reset after jumps
-            isSpinning = false;
+            StopSpin();
             rotationCheck = 0f;
             spinDirection = 0;
             previousStick = Vector2.zero;
@@ -522,28 +525,49 @@ public class JASPlayerController : MonoBehaviour
                 if (rotationCheck >= spinAngleTrigger)
                 {
                     isSpinning = true;
-
+                    spinIdleTimer = spinIdleGrace;
                     return;
                 }
             }
         }
         previousStick = moveInput;
 
+        // Kills the spin if the user aborts it
         if (isSpinning)
         {
-            spinStateTimer -= Time.deltaTime;
+            // keep the spin alive only while the stick is still rotating
+            if (Mathf.Abs(angleDelta) > 1f)
+                spinIdleTimer = spinIdleGrace;
+            else
+                spinIdleTimer -= Time.deltaTime;
 
+            if (moveInput.magnitude < deadZone || spinIdleTimer <= 0f)
+            {
+                StopSpin();
+                return;
+            }
+
+            spinStateTimer -= Time.deltaTime;
             if (spinStateTimer < 0f)
             {
-                isSpinning = false;
-                rotationCheck = 0f;
-                spinDirection = 0;
-                previousStick = Vector2.zero;
-                spinStateTimer = spinStateLength;
-
+                StopSpin();
                 return;
             }
         }
+    }
+
+    void StopSpin()
+    {
+        isSpinning = false;
+        rotationCheck = 0f;
+        spinDirection = 0;
+        previousStick = Vector2.zero;
+        spinStateTimer = spinStateLength;
+        spinCooldownTimer = spinTimeout;
+
+        isSkidding = false;
+        skidTimer = 0f;
+        lastMoveDirection = moveDirection;
     }
 
     void RotateModel() //RESPONSIBLE OF ROTATING THE MODEL ACCORDING TO THE DIRECTION THE PLAYER IS MOVING

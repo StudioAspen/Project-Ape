@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 109554675}
   - component: {fileID: 109554674}
   m_Layer: 0
-  m_Name: Plane (1)
+  m_Name: EmanPlane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -245,7 +245,7 @@ GameObject:
   - component: {fileID: 559439927}
   - component: {fileID: 559439926}
   m_Layer: 0
-  m_Name: Plane
+  m_Name: HopePlane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -358,7 +358,7 @@ GameObject:
   - component: {fileID: 1388775917}
   - component: {fileID: 1388775916}
   m_Layer: 0
-  m_Name: Plane (2)
+  m_Name: JadenPlane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

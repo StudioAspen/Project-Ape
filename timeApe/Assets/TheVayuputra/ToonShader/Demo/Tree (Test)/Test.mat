@@ -96,12 +96,12 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _EdgeSoftness: 0.46
-    - _EdgeThreshold: 0.61
+    - _EdgeSoftness: 0.16
+    - _EdgeThreshold: 0.79
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
-    - _GlossSoftness: 0.2
-    - _GlossThreshold: 0.6
+    - _GlossSoftness: 0.52
+    - _GlossThreshold: 0.33
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _Metallic: 0
@@ -109,8 +109,8 @@ Material:
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _ShadeSoftness: 0.3
-    - _ShadeThreshold: 0.4
+    - _ShadeSoftness: 0.17
+    - _ShadeThreshold: 0.57
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1

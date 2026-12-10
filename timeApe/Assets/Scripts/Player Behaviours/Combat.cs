@@ -54,7 +54,7 @@ public class Combat : MonoBehaviour
     {
         pressedAttack = m_throw.WasPressedThisFrame();
         canAim = m_aim.WasPressedThisFrame();
-        HandleCameraLockOn(ref cinemachineCamera, ref composer, zTargetOffset, Keyboard.current.rKey.IsPressed(), timeApe.transform, target);
+        HandleCameraLockOn(ref cinemachineCamera, ref composer, zTargetOffset, Keyboard.current.rKey.IsPressed(), timeApe.transform, target); // this is causing errors when i move away from a target
         InstantiateWeapon(ref spear, spearSpawn.transform.position, Quaternion.identity, pressedAttack);
         HandleAttackTimer(attackTime);
     }
@@ -116,6 +116,8 @@ public class Combat : MonoBehaviour
 
     void HandleCameraLockOn(ref CinemachineCamera camera, ref CinemachineRotationComposer cameraRotation, float zOffset, bool conditionMet, Transform playerPos, Transform targetPos)
     {
+        if (targetPos != null)
+        {
         float distance = Vector3.Distance(playerPos.position, targetPos.position);
 
         if (conditionMet && distance < 10f) 
@@ -132,6 +134,11 @@ public class Combat : MonoBehaviour
             camera.Follow = timeApe.transform;
             cameraRotation.TargetOffset.z = 0f;
             isAiming = false;
+        }
+    }
+    else
+        {
+            return;
         }
     }
 }

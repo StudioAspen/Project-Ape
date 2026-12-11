@@ -57,6 +57,7 @@ public class NPCSystem : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        Debug.Log("interact");
         if (npcData == null || dialogueManager.IsDialogueActive)
         {
             return;

@@ -94,7 +94,7 @@ public class EnemyBehavior : MonoBehaviour
         agent.acceleration = normal_acceleration;
 
         agent.destination = goal.position;
-        self_pos.LookAt(goal);
+        self_pos.LookAt(new Vector3(goal.position.x, self_pos.position.y, goal.position.z));
         Debug.Log($"Distance: {Vector3.Distance(self_pos.position, goal.position)}, attack range: {attack_range}");
 
         if (Vector3.Distance(self_pos.position, goal.position) <= attack_range && !isAttacking && !isStunned && !IsInvoking(nameof(Attack)))

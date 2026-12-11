@@ -324946,6 +324946,11 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!4 &214473171 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5170748891066684639, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
+  m_PrefabInstance: {fileID: 372830136}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &215106481
 Mesh:
   m_ObjectHideFlags: 0
@@ -445342,7 +445347,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5170748891066684639, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
-      insertIndex: 0
+      insertIndex: -1
       addedObject: {fileID: 906759036}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
@@ -642930,6 +642935,18 @@ PrefabInstance:
       propertyPath: isAttacking
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5311201740832835006, guid: a37ab067cdac94645b442491a5c23998, type: 3}
+      propertyPath: isLoitering
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5311201740832835006, guid: a37ab067cdac94645b442491a5c23998, type: 3}
+      propertyPath: lunge_speed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5311201740832835006, guid: a37ab067cdac94645b442491a5c23998, type: 3}
+      propertyPath: detect_range
+      value: 20
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -659550,11 +659567,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!4 &594092929 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5170748891066684639, guid: 1f1709056ffa52a4e8e7047b2eb430c3, type: 3}
-  m_PrefabInstance: {fileID: 372830136}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &595125414
 GameObject:
   m_ObjectHideFlags: 0
@@ -967275,7 +967287,7 @@ Transform:
   - {fileID: 2071140172}
   - {fileID: 144670298}
   - {fileID: 1040064263}
-  m_Father: {fileID: 594092929}
+  m_Father: {fileID: 214473171}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &906759037
 MonoBehaviour:

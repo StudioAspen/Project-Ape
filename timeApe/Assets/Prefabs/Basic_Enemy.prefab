@@ -93,10 +93,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   goal: {fileID: 0}
-  agent: {fileID: 0}
-  detect_range: 10
+  agent: {fileID: 6253039564128486202}
+  isAttacking: 0
+  detect_range: 20
   attack_cooldown: 0.5
-  lunge_speed: 3
+  lunge_speed: 10
+  isLunging: 0
+  isStunned: 0
+  isLoitering: 0
   loitering_radius: 4
   loitering_speed: 0.8
 --- !u!1001 &8245614076348680666

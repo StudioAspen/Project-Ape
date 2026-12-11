@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class InteractController : MonoBehaviour
 {
-    private NPCSystem npcScript;
     public bool isInteracting = false;
     private PlayerInput inputActions;
 
@@ -21,22 +21,47 @@ public class InteractController : MonoBehaviour
     {
         inputActions.Disable();
     }
-    void Start()
-    {
-        npcScript = NPCSystem.Instance;
-    }
+
     void Update()
     {
-        if (npcScript.inRange == true)
+        IInteractable interactable = GetInteractable();
+        if (isInteracting)
         {
-            if (isInteracting == true)
+            if (interactable != null)
             {
-                npcScript.Interact();
-            }
-            if (isInteracting == false)
-            {
-                npcScript.EndDialogue();
+                interactable.Interact();
             }
         }
+    }
+
+    public IInteractable GetInteractable()
+    {
+        List<IInteractable> interactableList = new List<IInteractable>();
+        float interactRange = 8f;
+        Collider[] colliders = Physics.OverlapSphere(transform.position, interactRange);
+        foreach (Collider collider in colliders)
+        {
+            if (collider.TryGetComponent(out IInteractable interactable))
+            {
+                interactableList.Add(interactable);
+            }
+        }
+
+        IInteractable closestInteractable = null;
+        foreach (IInteractable interactable in interactableList)
+        {
+            if (closestInteractable == null)
+            {
+                closestInteractable = interactable;
+                closestInteractable.CanInteract();
+            }
+            else if (Vector3.Distance(transform.position, interactable.GetTransform().position) < Vector3.Distance(transform.position, closestInteractable.GetTransform().position))
+            {
+                closestInteractable = interactable;
+                closestInteractable.CanInteract();
+            }
+        }
+
+        return closestInteractable;
     }
 }

@@ -4,79 +4,34 @@ using UnityEngine;
 
 public class NPCSystem : MonoBehaviour, IInteractable
 {
-    public static NPCSystem Instance;
-    [SerializeField] private SphereCollider interactCollider;
-    public TextMeshProUGUI dialogueText;
-    public TextMeshProUGUI NPCNameText;
-    public GameObject dialoguePanel;
+    public NPCData npcData;
+    private DialogueManager dialogueManager;
+    private QuestManager questManager;
     private GameObject player;
-    public string dialogueLine;
-    public string NPCName;
     public Transform playerTransform;
     public float rotationSpeed = 5f;
     private Coroutine lookAtCoroutine;
     public bool inRange;
-    public bool isTalking;
 
 
     void Start()
     {
-        if (Instance == null) Instance = this;
-        isTalking = false;
         inRange = false;
-        dialoguePanel.SetActive(false);
         player = GameObject.FindGameObjectWithTag("Player");
+        dialogueManager = DialogueManager.Instance;
+        questManager = QuestManager.Instance;
     }
 
     void Update()
     {
         if (inRange == true)
         {
-            if (playerTransform == null) 
-            {
-                if (player != null) playerTransform = player.transform;
-            }
-            if (playerTransform != null)
-            {
-                if (lookAtCoroutine != null) StopCoroutine(lookAtCoroutine);
-
-                lookAtCoroutine = StartCoroutine(LookAtPlayer());
-            }
+            StartCoroutine(LookAtPlayer());
         }
+        else StopAllCoroutines();
     }
-    public void StartDialogue()
-    {
-        player.GetComponent<PlayerController>().enabled = false; //disables player movement
-        dialoguePanel.SetActive(true);
-        dialogueText.text = dialogueLine;
-        NPCNameText.text = NPCName;
-    }
+    
 
-    public void EndDialogue()
-    {
-        player.GetComponent<PlayerController>().enabled = true; //enables player movement
-        StopAllCoroutines();
-        dialoguePanel.SetActive(false);
-        dialogueText.text = "";
-        NPCNameText.text = "";
-    }
-
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            inRange = true;
-            CanInteract();
-        }
-    }
-
-    void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            inRange = false;
-        }
-    }
 
     private IEnumerator LookAtPlayer()
     {
@@ -95,13 +50,48 @@ public class NPCSystem : MonoBehaviour, IInteractable
         transform.rotation = targetRotation;
     }
 
-    public bool CanInteract()
+    public Transform GetTransform()
     {
-        return !isTalking;
+        return transform;
     }
 
     public void Interact()
     {
-        StartDialogue();
+        if (npcData == null || dialogueManager.IsDialogueActive)
+        {
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(npcData.npcID))
+        {
+            questManager.AdvanceObjective(ObjectiveType.TalkTo, npcData.npcID, 1);
+        }
+
+        foreach (DialogueData dialogue in npcData.dialogues)
+        {
+            if (dialogue == null)
+            {
+                continue;
+            }
+            if (dialogueManager.StartDialogue(dialogue) != null)
+            {
+                break;
+            }
+        }
+    }
+
+    public bool CanInteract()
+    {
+        if (playerTransform == null)
+        {
+            if (player != null) playerTransform = player.transform;
+        }
+        if (playerTransform != null)
+        {
+            if (lookAtCoroutine != null) StopCoroutine(lookAtCoroutine);
+
+            lookAtCoroutine = StartCoroutine(LookAtPlayer());
+        }
+        return inRange;
     }
 }

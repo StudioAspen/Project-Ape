@@ -323338,7 +323338,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 49720916}
+  m_Mesh: {fileID: 592662959}
 --- !u!33 &1312555051
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -383615,7 +383615,7 @@ GameObject:
   - component: {fileID: 2025240193}
   m_Layer: 0
   m_Name: weaponSpawn
-  m_TagString: Untagged
+  m_TagString: combatSpawn
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

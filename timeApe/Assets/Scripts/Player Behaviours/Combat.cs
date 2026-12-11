@@ -30,6 +30,7 @@ public class Combat : MonoBehaviour
         timeApe = FindAnyObjectByType<PlayerController>();
         m_throw = InputSystem.actions.FindAction("Throw");
         InvokeRepeating(nameof(EnemyCheck), 0f, 2f);
+        spearSpawnPoint = GameObject.FindGameObjectWithTag("combatSpawn");
     }
 
     #endregion

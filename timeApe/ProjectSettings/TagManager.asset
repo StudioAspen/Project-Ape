@@ -16,6 +16,7 @@ TagManager:
   - scroll
   - c_placeholder
   - weapon
+  - combatSpawn
   layers:
   - Default
   - TransparentFX

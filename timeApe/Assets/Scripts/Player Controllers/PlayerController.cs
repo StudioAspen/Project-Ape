@@ -546,8 +546,8 @@ public class PlayerController : MonoBehaviour
         else if (cameraBehaviour.isAiming)
         {
             Vector3 direction = (combat.target.transform.position - this.transform.position).normalized;
-            modelTransform.rotation = Quaternion.LookRotation(direction, Vector3.up);
-            Debug.Log(direction);
+            Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
+            modelTransform.rotation = Quaternion.Slerp(modelTransform.rotation, targetRotation, modelRotateSpeed - 5f * Time.deltaTime);
         }
     }
 

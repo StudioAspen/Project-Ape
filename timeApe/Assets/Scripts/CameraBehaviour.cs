@@ -1,4 +1,5 @@
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,7 +19,7 @@ public class CameraBehaviour : MonoBehaviour
     [Header("Rotation Properties")]
     [SerializeField] private float zTargetOffset = -1f;
     [SerializeField] private float lockOnRange = 20f;
-    public bool isAiming { get; private set; }
+    public bool isAiming { get; private set; } = false;
 
     [Header("Camera Target")]
     public Transform targetReference;
@@ -39,34 +40,36 @@ public class CameraBehaviour : MonoBehaviour
     void Update()
     {
         targetReference = combat.target;
-        HandleCameraLockOn(ref cinemachineCamera, ref composer, lockOnRange, zTargetOffset, m_aim.IsPressed(), timeApe.transform, ref targetReference);
+        HandleCameraLockOn(ref cinemachineCamera, ref composer, lockOnRange, zTargetOffset, m_aim.WasPressedThisFrame(), timeApe.transform, ref targetReference);
     }
 
     void HandleCameraLockOn(ref CinemachineCamera camera, ref CinemachineRotationComposer cameraRotation, float lockDistance, float zOffset, bool conditionMet, Transform playerPos, ref Transform targetPos)
     {
+        float distance = Vector3.Distance(playerPos.position, targetPos.position);
+
         if (targetPos != null)
         {
-            float distance = Vector3.Distance(playerPos.position, targetPos.position);
-
-            if (conditionMet && distance < lockDistance)
+            if (conditionMet && !isAiming && distance < lockDistance)
             {
                 camera.LookAt = targetPos;
                 camera.Follow = playerPos;
                 cameraRotation.TargetOffset.z = zOffset;
                 isAiming = true;
-
+                return;
             }
-            else
+
+            else if (conditionMet && isAiming || distance > lockDistance)
             {
-                camera.LookAt = timeApe.transform;
-                camera.Follow = timeApe.transform;
+                camera.LookAt = playerPos;
+                camera.Follow = playerPos;
                 cameraRotation.TargetOffset.z = 0f;
                 isAiming = false;
+                return;
             }
         }
         else
         {
-            Debug.Log("No target");
+            Debug.Log("No target to lock on");
             return;
         }
     }

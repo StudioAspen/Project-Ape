@@ -4,16 +4,13 @@ using UnityEngine.InputSystem;
 public class Combat : MonoBehaviour
 {
     [Header("References")]
-    public GameObject spearSpawn;
     [SerializeField] private GameObject spear;
+    public GameObject spearSpawnPoint;
     private PlayerController timeApe;
-
-    [Header("Rotation Properties")]
-    [SerializeField] private float lockOnRange = 20f;
 
     [Header("Combat Cooldown")]
     [SerializeField] private float attackTime = 1.5f;
-    [SerializeField] private bool isTimeout = true;
+    [SerializeField] private bool inTimeout = true;
     private float timer = 0f;
 
     [Header("Enemy Collection")]
@@ -39,28 +36,28 @@ public class Combat : MonoBehaviour
 
     void Update()
     {
-        InstantiateWeapon(ref spear, spearSpawn.transform.position, spearSpawn.transform.rotation, m_throw.WasPressedThisFrame());
-        HandleAttackTimer(attackTime);
+        InstantiateWeapon(ref spear, spearSpawnPoint.transform.position, spearSpawnPoint.transform.rotation, m_throw.WasPressedThisFrame());
+        HandleCombatTimer(attackTime);
     }
 
     void InstantiateWeapon(ref GameObject weapon, Vector3 startPoint, Quaternion startRotation, bool attackCondition)
     {
-        if (attackCondition && isTimeout)
+        if (attackCondition && inTimeout)
         {
             Instantiate(weapon, startPoint, startRotation);
-            isTimeout = false;
+            inTimeout = false;
         }
     }
 
-    void HandleAttackTimer(float time)
+    void HandleCombatTimer(float time)
     {
-        if (!isTimeout)
+        if (!inTimeout)
         {
             timer += Time.deltaTime;
 
             if (timer > time)
             {
-                isTimeout = true;
+                inTimeout = true;
                 timer = 0f;
             }
         }
@@ -77,7 +74,8 @@ public class Combat : MonoBehaviour
         foreach (GameObject enemy in enemies)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
-            if (distanceToEnemy < shortestDistance) // calculates the closest enemy
+
+            if (distanceToEnemy < shortestDistance)
             {
                 shortestDistance = distanceToEnemy;
                 nearestEnemy = enemy;
@@ -87,7 +85,6 @@ public class Combat : MonoBehaviour
         if (nearestEnemy != null)
         {
             target = nearestEnemy.transform;
-            Debug.Log(target.position);
         }
         else
         {

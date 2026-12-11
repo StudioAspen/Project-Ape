@@ -10,14 +10,19 @@ public class Spear : MonoBehaviour
     [SerializeField] private List<GameObject> placeHolderParents;
     [SerializeField] private GameObject captureObject;
 
-    [Header("Spear Properties")]
+    [Header("<SPEAR PROPERTIES>")]
+
+    [Header("Spear Throw")]
     [SerializeField] private float throwForce = 3f;
     [SerializeField] private float pullSpeed = 6f;
     [SerializeField] private float throwOffset = 0.5f;
+    [SerializeField] private Vector3 spawnDirection;
+    private GameObject spawnPoint;
+
+    [Header("Spear Pull")]
     [SerializeField] private float destroyDistance = 1f;
     [SerializeField] private float pullTargetOffsetY = 1.5f;
     [SerializeField] private float pullTargetOffsetZ = 1.5f;
-    [SerializeField] private Vector3 spawnDirection;
 
     [Header("Misc References")]
     private bool canPull = false;
@@ -31,12 +36,13 @@ public class Spear : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         timeApe = FindAnyObjectByType<PlayerController>();
         combatComponent = timeApe.GetComponent<Combat>();
-        spawnDirection = combatComponent.spearSpawn.transform.forward;
+        spawnDirection = combatComponent.spearSpawnPoint.transform.forward;
+        spawnPoint = combatComponent.spearSpawnPoint;
     }
 
     void Update()
     {
-        PullTarget(timeApe.transform, pullSpeed, pullTargetOffsetY, pullTargetOffsetZ, ref placeHolderParents);
+        PullTarget(spawnPoint.transform, pullSpeed, pullTargetOffsetY, pullTargetOffsetZ, ref placeHolderParents);
         HandleGravity(isGrounded, ref rb);
         HandleCaptureObjInstance(ref placeHolderParents);
         isGrounded = timeApe.isGrounded;
@@ -61,9 +67,10 @@ public class Spear : MonoBehaviour
             rb.AddForce(finalDirection, ForceMode.Impulse);
         } 
     }
-    void PullTarget(Transform pull_target, float pull_speed, float yTargetOffset, float zTargetOffset, ref List<GameObject> parentObjects)
+
+    void PullTarget(Transform pull_to_target, float pull_speed, float yTargetOffset, float zTargetOffset, ref List<GameObject> parentObjects)
     {
-        Vector3 offSet = pull_target.position + (Vector3.up * yTargetOffset) + (pull_target.forward * zTargetOffset);
+        Vector3 offSet = pull_to_target.position + (Vector3.up * yTargetOffset) + (pull_to_target.forward * zTargetOffset);
 
         if (canPull)
         {
@@ -128,7 +135,7 @@ public class Spear : MonoBehaviour
     #region Capture Object Handlers
 
     /*This logic decouples the use of modifying the enemies transform to create movement 
-     when pulling the enemy towards you. When the spear ONLY collides with an enemy, the spear and the enemy
+    when pulling the enemy towards you. When the spear ONLY collides with an enemy, the spear and the enemy
     become children to the capture object. The capture object(s) is instantiated at the spears position of collision, 
     and that is the object that is pulled towards the player. All without modifying its childrens transform code. Think 
     of scooping up rocks with a shovel.*/
@@ -152,7 +159,7 @@ public class Spear : MonoBehaviour
 
     void HandleCaptureObjInstance(ref List<GameObject> parentObjects)
     {
-        bool close = CheckCaptureObjPosition(timeApe.transform, pullTargetOffsetY, pullTargetOffsetZ, destroyDistance, ref placeHolderParents);
+        bool close = CheckCaptureObjPosition(spawnPoint.transform, pullTargetOffsetY, pullTargetOffsetZ, destroyDistance, ref placeHolderParents);
 
         if (close)
         {

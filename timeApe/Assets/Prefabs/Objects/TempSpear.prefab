@@ -158,7 +158,7 @@ MonoBehaviour:
   throwForce: 3
   pullSpeed: 6
   throwOffset: 0.1
-  destroyDistance: 2
-  pullTargetOffsetY: 1.5
-  pullTargetOffsetZ: 1.5
   spawnDirection: {x: 0, y: 0, z: 0}
+  destroyDistance: 2
+  pullTargetOffsetY: 1
+  pullTargetOffsetZ: 0

@@ -1,27 +1,16 @@
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Combat : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private GameObject spearSpawn;
     [SerializeField] private GameObject spear;
+    public GameObject spearSpawnPoint;
     private PlayerController timeApe;
-    private CinemachineCamera cinemachineCamera;
-    private CinemachineRotationComposer composer;
-    private Camera cam;
-
-    [Header("Rotation Properties")]
-    [SerializeField] private float zTargetOffset = -1f;
-    [SerializeField] private float lockOnRange = 20f;
-    public bool isAiming { get; private set; }
-    private bool pressedAttack;
-    private bool canAim;
 
     [Header("Combat Cooldown")]
     [SerializeField] private float attackTime = 1.5f;
-    [SerializeField] private bool isTimeout = true;
+    [SerializeField] private bool inTimeout = true;
     private float timer = 0f;
 
     [Header("Enemy Collection")]
@@ -29,7 +18,6 @@ public class Combat : MonoBehaviour
 
     [Header("Input Collection")]
     private InputAction m_throw;
-    private InputAction m_aim;
 
     void Awake()
     {
@@ -41,45 +29,36 @@ public class Combat : MonoBehaviour
     {
         timeApe = FindAnyObjectByType<PlayerController>();
         m_throw = InputSystem.actions.FindAction("Throw");
-        m_aim = InputSystem.actions.FindAction("Aim");
-        cinemachineCamera = FindAnyObjectByType<CinemachineCamera>();
         InvokeRepeating(nameof(EnemyCheck), 0f, 2f);
-        cam = FindAnyObjectByType<Camera>();
-        composer = FindAnyObjectByType<CinemachineRotationComposer>();
+        spearSpawnPoint = GameObject.FindGameObjectWithTag("combatSpawn");
     }
 
     #endregion
 
     void Update()
     {
-        pressedAttack = m_throw.WasPressedThisFrame();
-        canAim = m_aim.WasPressedThisFrame();
-        HandleCameraLockOn(ref cinemachineCamera, ref composer, zTargetOffset, Keyboard.current.rKey.IsPressed(), timeApe.transform, target);
-        InstantiateWeapon(ref spear, spearSpawn.transform.position, Quaternion.identity, pressedAttack);
-        HandleAttackTimer(attackTime);
+        InstantiateWeapon(ref spear, spearSpawnPoint.transform.position, spearSpawnPoint.transform.rotation, m_throw.WasPressedThisFrame());
+        HandleCombatTimer(attackTime);
     }
 
     void InstantiateWeapon(ref GameObject weapon, Vector3 startPoint, Quaternion startRotation, bool attackCondition)
     {
-        Vector3 weaponSpawnPoint = spearSpawn.transform.position;
-        Quaternion rotation = cam.transform.rotation;
-
-        if (attackCondition && isTimeout)
+        if (attackCondition && inTimeout)
         {
-            Instantiate(weapon, weaponSpawnPoint, rotation);
-            isTimeout = false;
+            Instantiate(weapon, startPoint, startRotation);
+            inTimeout = false;
         }
     }
 
-    void HandleAttackTimer(float time)
+    void HandleCombatTimer(float time)
     {
-        if (!isTimeout)
+        if (!inTimeout)
         {
             timer += Time.deltaTime;
 
             if (timer > time)
             {
-                isTimeout = true;
+                inTimeout = true;
                 timer = 0f;
             }
         }
@@ -96,42 +75,21 @@ public class Combat : MonoBehaviour
         foreach (GameObject enemy in enemies)
         {
             float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
-            if (distanceToEnemy < shortestDistance) // calculates the closest enemy
+
+            if (distanceToEnemy < shortestDistance)
             {
                 shortestDistance = distanceToEnemy;
                 nearestEnemy = enemy;
             }
         }
 
-        if (nearestEnemy != null && shortestDistance <= lockOnRange)
+        if (nearestEnemy != null)
         {
             target = nearestEnemy.transform;
-            Debug.Log(target.position);
         }
         else
         {
             target = null;
-        }
-    }
-
-    void HandleCameraLockOn(ref CinemachineCamera camera, ref CinemachineRotationComposer cameraRotation, float zOffset, bool conditionMet, Transform playerPos, Transform targetPos)
-    {
-        float distance = Vector3.Distance(playerPos.position, targetPos.position);
-
-        if (conditionMet && distance < 10f) 
-        {
-            camera.LookAt = targetPos;
-            camera.Follow = playerPos;
-            cameraRotation.TargetOffset.z = zOffset;
-            isAiming = true;
-
-        }
-        else
-        {
-            camera.LookAt = timeApe.transform;
-            camera.Follow = timeApe.transform;
-            cameraRotation.TargetOffset.z = 0f;
-            isAiming = false;
         }
     }
 }

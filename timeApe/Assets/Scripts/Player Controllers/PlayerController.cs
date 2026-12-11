@@ -51,6 +51,7 @@ public class PlayerController : MonoBehaviour
     public Vector2 previousStick = Vector2.zero;
     public Vector3 velocity;
     public CharacterController controller;
+    private CameraBehaviour cameraBehaviour;
     private Combat combat;
 
     [Header("Skid")]
@@ -149,6 +150,7 @@ public class PlayerController : MonoBehaviour
         controller = GetComponent<CharacterController>(); //Start taking information from controller input
         inputActions = new PlayerInput();
         isGrounded = IsGroundedSphere();
+        cameraBehaviour = GetComponent<CameraBehaviour>();
         combat = GetComponent<Combat>();
         //cam = FindAnyObjectByType<Camera>();
 
@@ -534,18 +536,18 @@ public class PlayerController : MonoBehaviour
     void RotateModel() //RESPONSIBLE OF ROTATING THE MODEL ACCORDING TO THE DIRECTION THE PLAYER IS MOVING
     {
 
-        if (moveDirection.magnitude > 0.1f && !isBackflipping && !combat.isAiming) //Moves only when joystick is tilted OR blocks when the player is doing a backflip
+        if (moveDirection.magnitude > 0.1f && !isBackflipping && !cameraBehaviour.isAiming) //Moves only when joystick is tilted OR blocks when the player is doing a backflip
         {
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
 
             modelTransform.rotation = Quaternion.Slerp(modelTransform.rotation, targetRotation, modelRotateSpeed * Time.deltaTime);
         }
 
-        else if (combat.isAiming)
+        else if (cameraBehaviour.isAiming)
         {
             Vector3 direction = (combat.target.transform.position - this.transform.position).normalized;
-            modelTransform.rotation = Quaternion.LookRotation(direction, Vector3.up);
-            Debug.Log(direction);
+            Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
+            modelTransform.rotation = Quaternion.Slerp(modelTransform.rotation, targetRotation, modelRotateSpeed - 5f * Time.deltaTime);
         }
     }
 

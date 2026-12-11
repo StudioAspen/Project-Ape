@@ -15,6 +15,7 @@ TagManager:
   - currency
   - scroll
   - c_placeholder
+  - weapon
   layers:
   - Default
   - TransparentFX

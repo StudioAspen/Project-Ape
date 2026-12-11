@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -4380752124732667260}
   m_Layer: 0
   m_Name: TempSpear
-  m_TagString: Untagged
+  m_TagString: weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -153,10 +153,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4c98bc5f0d88c47802c40e6dfb7aa5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpearScript
-  placeHolders: []
-  combatPlaceholder: {fileID: 131212138712825915, guid: 82e5931dcd04c9646b8f3b0346936f09, type: 3}
-  TempSpear: {fileID: 0}
-  attackPoint: {fileID: 0}
-  cam: {fileID: 0}
+  placeHolderParents: []
+  captureObject: {fileID: 131212138712825915, guid: 82e5931dcd04c9646b8f3b0346936f09, type: 3}
   throwForce: 3
-  throwUpwardForce: 0
+  pullSpeed: 6
+  throwOffset: 0.1
+  destroyDistance: 2
+  pullTargetOffsetY: 1.5
+  pullTargetOffsetZ: 1.5
+  spawnDirection: {x: 0, y: 0, z: 0}

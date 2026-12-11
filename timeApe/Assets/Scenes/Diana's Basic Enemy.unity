@@ -532,6 +532,10 @@ PrefabInstance:
       propertyPath: agent
       value: 
       objectReference: {fileID: 2088539625}
+    - target: {fileID: 5311201740832835006, guid: a37ab067cdac94645b442491a5c23998, type: 3}
+      propertyPath: lunge_speed
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

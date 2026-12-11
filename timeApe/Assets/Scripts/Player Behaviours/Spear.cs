@@ -68,18 +68,7 @@ public class Spear : MonoBehaviour
         } 
     }
 
-    void PullTarget(Transform pull_to_target, float pull_speed, float yTargetOffset, float zTargetOffset, ref List<GameObject> parentObjects)
-    {
-        Vector3 offSet = pull_to_target.position + (Vector3.up * yTargetOffset) + (pull_to_target.forward * zTargetOffset);
-
-        if (canPull)
-        {
-            for (int i = 0; i < parentObjects.Count; i++)
-            {
-                parentObjects[i].transform.position = Vector3.Lerp(parentObjects[i].transform.position, offSet, Mathf.Pow(pull_speed, 1.25f) * Time.deltaTime);
-            }
-        }
-    }
+    
 
     void HandleGravity(bool isConditionMet, ref Rigidbody rigidbody)
     {
@@ -139,6 +128,18 @@ public class Spear : MonoBehaviour
     become children to the capture object. The capture object(s) is instantiated at the spears position of collision, 
     and that is the object that is pulled towards the player. All without modifying its childrens transform code. Think 
     of scooping up rocks with a shovel.*/
+    void PullTarget(Transform pull_to_target, float pull_speed, float yTargetOffset, float zTargetOffset, ref List<GameObject> parentObjects)
+    {
+        Vector3 offSet = pull_to_target.position + (Vector3.up * yTargetOffset) + (pull_to_target.forward * zTargetOffset);
+
+        if (canPull)
+        {
+            for (int i = 0; i < parentObjects.Count; i++)
+            {
+                parentObjects[i].transform.position = Vector3.Lerp(parentObjects[i].transform.position, offSet, Mathf.Pow(pull_speed, 1.25f) * Time.deltaTime);
+            }
+        }
+    }
 
     bool CheckCaptureObjPosition(Transform pull_target, float yTargetOffset, float zTargetOffset, float distance, ref List<GameObject> parentObjects)
     {

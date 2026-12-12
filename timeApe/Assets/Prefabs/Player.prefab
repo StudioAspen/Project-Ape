@@ -2082,7 +2082,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6853331880315779826, guid: a94efac50ffe3c247aa1c14b4d8bebc1, type: 3}
       propertyPath: m_Name
-      value: Player 1
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 6853331880315779826, guid: a94efac50ffe3c247aa1c14b4d8bebc1, type: 3}
       propertyPath: m_Layer
@@ -2369,11 +2369,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6198ec020bc20254db74000fe69baca9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatComponent
-  spearSpawn: {fileID: 6905725494497910387}
   spear: {fileID: 5411153516361462090, guid: 4c5bc698c003d1746bfe8fb00589228d, type: 3}
-  lockOnRange: 20
+  spearSpawnPoint: {fileID: 0}
   attackTime: 1.5
-  isTimeout: 1
+  inTimeout: 1
   target: {fileID: 0}
 --- !u!114 &8163702692578669191
 MonoBehaviour:
@@ -2413,6 +2412,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBehaviour
   combat: {fileID: 0}
+  xSens: 0
+  YSens: 0
   zTargetOffset: -1
   lockOnRange: 20
   targetReference: {fileID: 0}

@@ -3,7 +3,12 @@ guid: 410a7fa0aacca714194b1bf3aef891dd
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: OrangeHouse
+    second: {fileID: 2800000, guid: eb45666e2af3f2642b8cc96b8e350dca, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

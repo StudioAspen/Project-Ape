@@ -146,8 +146,7 @@ Shader "TheVayuputra/ToonShader"
                     NH
                 );
 
-                float shadow =
-                    1.0;
+                float shadow = MainLightRealtimeShadow(input.shadowCoord);
 
                 float edge = smoothstep(
                     (1 - _EdgeThreshold) - _EdgeSoftness * 0.5,

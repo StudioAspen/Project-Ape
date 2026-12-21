@@ -81,8 +81,8 @@ class ExportManagerMainWindow(SingletonMainWindow):
         """
 
         color = "#2E7D32" if success else "#C62828"
-        print("Status Banner exists!: ")
-        print(self.export_status_banner)
+        # print("Status Banner exists!: ")
+        # print(self.export_status_banner)
         self.export_status_banner.setText(message)
         self.export_status_banner.setStyleSheet(f"""
             background-color: {color};
@@ -151,6 +151,6 @@ class ExportManagerMainWindow(SingletonMainWindow):
                 # Print out success message and what folder the model went to.
                 message = f'Export Success: {export_path}'
                 _logger.info(message)
-                self._show_message_on_ui_banner(f'Export Success! You can find the exported model in Unity under: {export_path}', True) # Print this message to the UI banner.
+                self._show_message_on_ui_banner(f'Export Success! You can find the exported model in Unity under:\n{export_path}', True) # Print this message to the UI banner.
 
                 trace.get_current_span().set_attribute("export_path", str(export_path))

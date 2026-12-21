@@ -1,6 +1,7 @@
 import os
 
 import bpy
+from Cython.Compiler.Errors import message
 
 from aspen.core.qt.singleton_main_window import SingletonMainWindow
 from aspen.core.qt import ui_loader
@@ -73,6 +74,21 @@ class ExportManagerMainWindow(SingletonMainWindow):
         """
         bpy.context.scene.export_manager.asset_type = self.asset_types[index]
 
+    def _show_message_on_ui_banner(self, message, success=True):
+        """ Show the message on the UI banner.
+        Args:
+            message (str): The message to show.
+        """
+
+        color = "#2E7D32" if success else "#C62828"
+        print("Status Banner exists!: ")
+        print(self.export_status_banner)
+        self.export_status_banner.setText(message)
+        self.export_status_banner.setStyleSheet(f"""
+            background-color: {color};
+        """)
+        # self.export_status_banner.setVisible(True) #
+
     @aspen_trace.trace_blender_function()
     def _on_export_selection_button_clicked(self):
         """ Call the export operator.
@@ -95,7 +111,8 @@ class ExportManagerMainWindow(SingletonMainWindow):
             with bpy.context.temp_override(window=found_window, area=found_area):
                 # Check if the current .blend file is saved
                 if not bpy.data.filepath:
-                    raise Exception('File must be saved in order to export a model.')
+                    self._show_message_on_ui_banner("File must be saved in order to export a model", False)  # Print this message to the UI banner.
+                    raise Exception('File must be saved in order to export a model')
 
                 context = bpy.context
                 # Check if valid export name
@@ -125,12 +142,15 @@ class ExportManagerMainWindow(SingletonMainWindow):
 
                 # Export at export path
                 if export_type == EXPORT_TYPE_ENUM_MODEL or export_type == EXPORT_TYPE_ENUM_RIG:
-                    api.export_model_fbx(export_path)
+                    api.export_model_fbx(export_path) # This links to the export_fbx_bin.py file that prints messages to the console.
                 elif export_type == EXPORT_TYPE_ENUM_ANIMATION:
                     api.export_animation_fbx(export_path)
                 else:
                     # Cancel if unknown export type
                     raise Exception(f'Unknown export type: {export_type}')
+                # Print out success message and what folder the model went to.
+                message = f'Export Success: {export_path}'
+                _logger.info(message)
+                self._show_message_on_ui_banner(f'Export Success! You can find the exported model in Unity under: {export_path}', True) # Print this message to the UI banner.
 
-                _logger.info(f'Export Success: {export_path}')
                 trace.get_current_span().set_attribute("export_path", str(export_path))

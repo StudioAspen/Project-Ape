@@ -32,13 +32,14 @@ def save_textures():
             image.save()
 
 @trace.trace_blender_function()
-def export_model_fbx(file_path: str):
+def export_model_fbx(file_path: str): # Used by ui.py to export.
     """Export selection as FBX at the specified file path.
 
     Args:
         file_path (str): The file path to export to.
     """
     # Save all textures in the scene otherwise they won't be embedded into FBX
+    # (BUG 12/21/26) Textures don't save to the exported model's folder...
     save_textures()
 
     # Export model as FBX
